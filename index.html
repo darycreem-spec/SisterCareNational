@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SisterCare | Breast Cancer Awareness for Black Women</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --surface: #ffffff;
+      --surface-soft: #f8ede8;
+      --plum: #5b1f3a;
+      --plum-dark: #3f1227;
+      --rose: #b83b66;
+      --rose-light: #f6dce5;
+      --terracotta: #c85a32;
+      --gold: #c9922c;
+      --gold-soft: #fbf2df;
+      --text: #271a20;
+      --muted: #66525a;
+      --border: #ead9d3;
+      --success: #1f7a53;
+      --success-soft: #e4f4ec;
+      --shadow: 0 10px 28px rgba(63, 18, 39, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    a {
+      color: var(--plum);
+      font-weight: 600;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, var(--plum-dark) 0%, var(--plum) 60%, #7d2948 100%);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: start;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: #f6dce5;
+      opacity: 0.95;
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .header-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffd78a;
+      letter-spacing: 0.25px;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-email {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #f6dce5;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-email:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .header-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #c9922c, #5b1f3a);
+    }
+
+    .header-avatar-fallback {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(135deg, #c9922c 0%, #7d2948 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      justify-self: end;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn.active {
+      background: #fff;
+      color: var(--plum-dark);
+      border-color: #fff;
+    }
+
+    /* Mobile Bottom Nav */
+    nav.mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+      justify-content: space-around;
+      padding: 6px 2px;
+    }
+
+    .mobile-nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .mobile-nav-btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--plum);
+      background: var(--rose-light);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner & Cards */
+    .hero {
+      background: linear-gradient(125deg, #fff 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--rose-light);
+      color: var(--plum);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      font-size: 1.95rem;
+      color: var(--plum-dark);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--plum);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--plum-dark);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--plum);
+      border: 1.5px solid var(--plum);
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose-light);
+    }
+
+    .hero-highlight {
+      background: var(--plum-dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .hero-highlight h3 {
+      font-size: 1.05rem;
+      color: #ffd78a;
+      margin-bottom: 10px;
+    }
+
+    .hero-highlight ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .hero-highlight li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--plum-dark);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+      color: var(--plum-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .disclaimer-box {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: #4b3810;
+      margin-bottom: 22px;
+    }
+
+    /* Self-Check Section */
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .step-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .step-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .step-tab.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    .step-panel {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .step-panel h4 {
+      color: var(--plum-dark);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .step-panel ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .signs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .sign-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .sign-item strong {
+      color: var(--rose);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tracker Form */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--plum-dark);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--plum);
+    }
+
+    .log-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .log-entry {
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .log-entry button {
+      background: none;
+      border: none;
+      color: var(--rose);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Stats Section */
+    .stat-card {
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-num {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--rose);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-weight: 700;
+      color: var(--plum-dark);
+      margin-bottom: 6px;
+    }
+
+    .stat-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .bar-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--plum), var(--rose));
+    }
+
+    .bar-fill.alt {
+      background: #9f8b92;
+    }
+
+    .detroit-banner {
+      background: linear-gradient(135deg, var(--plum-dark) 0%, #6f2444 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .detroit-banner h3 {
+      color: #ffd78a;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .detroit-banner p {
+      font-size: 0.94rem;
+      color: #f9eaf0;
+    }
+
+    .detroit-callouts {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Financial Resources Section */
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .filter-bar input {
+      flex: 1 1 240px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .resource-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rose-light);
+      color: var(--plum);
+      margin-bottom: 8px;
+    }
+
+    .resource-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    /* Chatbot Section */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .prompt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--plum-dark);
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .prompt-btn:hover {
+      background: var(--rose-light);
+    }
+
+    .chat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      height: 540px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--plum);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header h3 {
+      font-size: 1rem;
+      color: #fff;
+      margin: 0;
+    }
+
+    .chat-header small {
+      color: #f6dce5;
+      font-size: 0.78rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fcfaf9;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--plum);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-action {
+      margin-top: 8px;
+      display: inline-block;
+      background: var(--rose-light);
+      color: var(--plum-dark);
+      border: none;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 34px auto 0;
+      padding: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .hero, .grid-2, .grid-3, .grid-4, .steps-wrapper, .chat-layout, .detroit-banner {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .header-center {
+        justify-self: end;
+      }
+      .header-avatar, .header-avatar-fallback {
+        width: 68px;
+        height: 68px;
+      }
+      .header-caption {
+        font-size: 0.7rem;
+      }
+      .header-email {
+        font-size: 0.66rem;
+      }
+      nav.desktop-nav {
+        display: none;
+      }
+      nav.mobile-nav {
+        display: flex;
+      }
+      .chat-box {
+        height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎗️</div>
+        <div>
+          <h1>SisterCare</h1>
+          <p>Breast Health &amp; Empowerment for Black Women in America</p>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <img
+          src="Gina McGill-077 - Cropped.jpg"
+          alt="Gina 'Peace' McGill, Creator"
+          class="header-avatar"
+          title="Gina 'Peace' McGill, Creator"
+          onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='grid';"
+        />
+        <div
+          id="avatar-fallback"
+          class="header-avatar-fallback"
+          title="Gina 'Peace' McGill, Creator"
+          aria-label="Gina 'Peace' McGill, Creator"
+          style="display: none;"
+        >GM</div>
+        <span class="header-caption">Gina &lsquo;Peace&rsquo; McGill, Creator</span>
+        <a href="mailto:darycreem@gmail.com" class="header-email">darycreem@gmail.com</a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-target="home">Home</button>
+        <button class="nav-btn" data-target="self-check">Self-Check Guide</button>
+        <button class="nav-btn" data-target="stats">Black Women &amp; Stats</button>
+        <button class="nav-btn" data-target="detroit">Detroit Focus</button>
+        <button class="nav-btn" data-target="resources">Financial Help</button>
+        <button class="nav-btn" data-target="chatbot">Ask Nia (Chat)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div>
+          <span class="pill">Early Detection Saves Lives</span>
+          <h2>Knowledge, Sisterhood &amp; Action for Your Breast Health</h2>
+          <p>
+            Breast cancer affects African American women uniquely—often appearing earlier and in more aggressive forms.
+            <strong>SisterCare</strong> gives you culturally centered guidance on knowing your body, finding free screenings or financial assistance, understanding national and Detroit-area statistics, and getting answers in plain language.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="navigate('self-check')">Start Self-Check Guide</button>
+            <button class="btn btn-secondary" onclick="navigate('detroit')">Detroit Data &amp; Clinics</button>
+            <button class="btn btn-secondary" onclick="navigate('chatbot')">Ask Nia a Question</button>
+          </div>
+        </div>
+
+        <div class="hero-highlight">
+          <h3>4 Key Steps for Black Women</h3>
+          <ul>
+            <li>✅ <strong>Know your family history</strong> and ask your doctor for a formal breast cancer risk assessment by <strong>age 25</strong> (ACR guideline).</li>
+            <li>✅ <strong>Know your normal</strong> by checking how your breasts look and feel every month, including your underarms and collarbone.</li>
+            <li>✅ <strong>Get regular mammograms</strong> starting by age 40 (or earlier if high-risk), and never skip follow-up imaging.</li>
+            <li>✅ <strong>Speak up &amp; bring support</strong>—you deserve timely answers, second opinions, and financial aid if cost is a barrier.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>🪞 Monthly Self-Awareness</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Learn what to look and feel for—including symptoms on melanin-rich skin—and log your monthly check-ins privately.
+          </p>
+          <button class="btn btn-secondary" onclick="navigate('self-check')">Open Self-Check</button>
+        </div>
+
+        <div class="card">
+          <h3>📊 National Stats</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Understand why Black women have a 38% higher mortality rate despite lower incidence, and what TNBC means.
+          </p>
+          <button class="btn btn-secondary" onclick="navigate('stats')">Explore Stats</button>
+        </div>
+
+        <div class="card">
+          <h3>🏙️ Detroit Focus</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Explore breast cancer numbers for African American women in Detroit &amp; Wayne County plus free local mammograms.
+          </p>
+          <button class="btn btn-secondary" onclick="navigate('detroit')">View Detroit</button>
+        </div>
+
+        <div class="card">
+          <h3>💵 Financial Aid</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Connect with Black-led organizations, free screening programs, rent/utility grants, and co-pay assistance.
+          </p>
+          <button class="btn btn-secondary" onclick="navigate('resources')">Find Resources</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELF-CHECK SECTION -->
+    <section id="self-check" class="section">
+      <div class="section-header">
+        <h2>Breast Self-Awareness &amp; Self-Check Guide</h2>
+        <p>
+          While mammograms remain the gold standard for catching cancer early, knowing how your breasts normally look and feel helps you notice changes right away. Perform this check once a month—ideally 3 to 5 days after your period ends, or on the same day each month if you no longer menstruate.
+        </p>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Medical Note:</strong> A self-check does not replace a clinical breast exam or screening mammogram. If you find a lump or skin change, schedule an appointment with a healthcare provider promptly—even if your last mammogram was normal.
+      </div>
+
+      <div class="steps-wrapper">
+        <div class="card">
+          <h3>Interactive Step-by-Step Walkthrough</h3>
+          <div class="step-tabs" role="tablist">
+            <button class="step-tab active" onclick="showStep(0, this)">1. In the Mirror</button>
+            <button class="step-tab" onclick="showStep(1, this)">2. Lying Down</button>
+            <button class="step-tab" onclick="showStep(2, this)">3. In the Shower</button>
+            <button class="step-tab" onclick="showStep(3, this)">4. Screening Ages</button>
+          </div>
+          <div id="step-content" class="step-panel"></div>
+        </div>
+
+        <div class="card">
+          <h3>Private Monthly Check-In Log</h3>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+            Track your checks locally in your browser (nothing is sent to any server).
+          </p>
+          <form id="log-form">
+            <div class="form-group">
+              <label for="check-date">Date of Check</label>
+              <input type="date" id="check-date" required />
+            </div>
+            <div class="form-group">
+              <label for="check-finding">What did you notice?</label>
+              <select id="check-finding">
+                <option value="Everything feels normal">Everything feels normal</option>
+                <option value="Tender / hormonal fullness">Tender / hormonal fullness</option>
+                <option value="New lump or thickening (Follow up)">New lump or thickening (Schedule doctor visit)</option>
+                <option value="Skin or nipple change (Follow up)">Skin or nipple change (Schedule doctor visit)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="check-notes">Notes (optional)</label>
+              <input type="text" id="check-notes" placeholder="e.g., Right side felt tender before period" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Save Check-In</button>
+          </form>
+
+          <div id="log-list" class="log-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>8 Warning Signs to Watch For (Including on Melanin-Rich Skin)</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Not all breast cancers start as a painful lump. On darker skin tones, discoloration may appear purplish, dark brown, or subtly shadowed rather than bright red.
+        </p>
+        <div class="signs-grid">
+          <div class="sign-item">
+            <strong>New Lump or Knot</strong>
+            A firm, painless (or tender) lump or thickened area in the breast or underarm that feels different from surrounding tissue.
+          </div>
+          <div class="sign-item">
+            <strong>Orange-Peel Skin (Peau d'Orange)</strong>
+            Dimpling, puckering, or thickened pores resembling an orange peel—a key warning sign of Inflammatory Breast Cancer (IBC).
+          </div>
+          <div class="sign-item">
+            <strong>Swelling or Heat</strong>
+            One breast suddenly looking larger, heavier, or feeling unusually warm to the touch.
+          </div>
+          <div class="sign-item">
+            <strong>Skin Color Changes</strong>
+            Redness, bruising, darkening, or purplish tint covering part or much of the breast without an injury.
+          </div>
+          <div class="sign-item">
+            <strong>Nipple Inversion</strong>
+            A nipple that suddenly pulls inward, flattens, or points in a different direction than usual.
+          </div>
+          <div class="sign-item">
+            <strong>Nipple Discharge</strong>
+            Fluid coming out without squeezing—especially if bloody, clear, or occurring on only one side.
+          </div>
+          <div class="sign-item">
+            <strong>Scaly or Flaky Nipple</strong>
+            Persistent itching, crusting, or rash on the nipple/areola that does not heal like normal dry skin.
+          </div>
+          <div class="sign-item">
+            <strong>Persistent Localized Pain</strong>
+            Pain in one specific spot that stays constant and doesn't come and go with your menstrual cycle.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NATIONAL STATISTICS SECTION -->
+    <section id="stats" class="section">
+      <div class="section-header">
+        <h2>Breast Cancer Statistics &amp; Black Women in America</h2>
+        <p>
+          Understanding the numbers helps us advocate for earlier screening, faster follow-up care, and equitable treatment. Data below reflects national reporting from the American Cancer Society (ACS), CDC, and Susan G. Komen.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="card stat-card">
+          <div class="stat-num">1 in 9</div>
+          <div class="stat-label">Lifetime Risk for Black Women</div>
+          <p class="stat-desc">
+            Breast cancer is the most common cancer among Black women in the U.S. About 1 in 9 Black women (and 1 in 8 U.S. women overall) will be diagnosed in her lifetime.
+          </p>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-num">38% Higher</div>
+          <div class="stat-label">Breast Cancer Mortality Rate</div>
+          <p class="stat-desc">
+            Even though Black women have about <strong>5% lower incidence</strong> than White women, Black women are <strong>38% more likely to die</strong> from breast cancer (ACS 2024–2025).
+          </p>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-num">Age 25</div>
+          <div class="stat-label">Recommended Risk Assessment</div>
+          <p class="stat-desc">
+            The American College of Radiology recommends all Black women have a breast cancer risk assessment by age 25 to determine if screening should begin before age 40.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3>Breast Cancer Death Rates by Race/Ethnicity (Per 100,000 Women)</h3>
+          <p style="font-size: 0.86rem; color: var(--muted);">
+            Source: American Cancer Society, <em>Breast Cancer Facts &amp; Figures 2024–2025</em>
+          </p>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <label><span>Black Women</span> <strong>27 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>American Indian / Alaska Native</span> <strong>21 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 78%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>White Women</span> <strong>~19.5 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 72%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Hispanic / Latina Women</span> <strong>14 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 52%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Asian American / Pacific Islander</span> <strong>12 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 44%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Why Does This Survival Gap Exist?</h3>
+          <ul style="padding-left: 18px; display: grid; gap: 10px; font-size: 0.93rem; color: var(--text);">
+            <li><strong>Aggressive Tumor Subtypes:</strong> Black women are roughly twice as likely to be diagnosed with <em>Triple-Negative Breast Cancer (TNBC)</em> and face higher rates of <em>Inflammatory Breast Cancer (IBC)</em>, both of which grow faster and need specialized treatment.</li>
+            <li><strong>Later-Stage Diagnosis:</strong> Although Black women have high mammography screening rates, systemic barriers can delay follow-up diagnostic biopsies after an abnormal scan.</li>
+            <li><strong>Younger Onset:</strong> Black women are more frequently diagnosed under age 40—before standard routine mammograms usually begin.</li>
+            <li><strong>Access &amp; Care Quality:</strong> Insurance gaps, medical bias, transportation, and financial strain can interrupt timely chemotherapy, radiation, or targeted therapy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="background: var(--success-soft); border-color: #b7e2cd;">
+        <h3 style="color: var(--success);">Reason for Hope: Early Detection &amp; Research Work</h3>
+        <p style="font-size: 0.94rem; color: #194d36;">
+          Overall U.S. breast cancer death rates have dropped by <strong>44% since 1989</strong> thanks to earlier screening and better therapies. Black-led initiatives and studies like the American Cancer Society's <strong>VOICES of Black Women</strong> study are actively working to close the racial survival gap for future generations.
+        </p>
+      </div>
+    </section>
+
+    <!-- DETROIT FOCUS SECTION -->
+    <section id="detroit" class="section">
+      <div class="section-header">
+        <h2>African American Women in Detroit &amp; Wayne County</h2>
+        <p>
+          With Detroit's population being roughly <strong>77% African American</strong> and Southeast Michigan home to about <strong>70% of Michigan's Black residents</strong>, closing the breast cancer gap in Metro Detroit is vital. Data below draws from the Michigan Department of Health &amp; Human Services (MDHHS), the Metropolitan Detroit Cancer Surveillance System (SEER), Karmanos Cancer Institute, and Henry Ford Health.
+        </p>
+      </div>
+
+      <div class="detroit-banner">
+        <div>
+          <h3>Why Detroit Is at the Center of Black Breast Health</h3>
+          <p>
+            Metropolitan Detroit (Wayne, Oakland, and Macomb counties) has been one of the nation's original SEER cancer surveillance registries since 1973. Research at Karmanos Cancer Institute, Wayne State University, and Henry Ford Health shows that Detroit-area Black women face both biological risks (like higher rates of Triple-Negative Breast Cancer) and neighborhood-level barriers—including transportation, insurance deductibles, and delayed diagnostic follow-ups.
+          </p>
+        </div>
+        <div class="detroit-callouts">
+          <div>📍 <strong>77% Black Population:</strong> City of Detroit demographic profile</div>
+          <div>🏥 <strong>25% of Tri-County Cancers:</strong> Diagnosed among African Americans in Metro Detroit</div>
+          <div>🔬 <strong>Detroit ROCS Study:</strong> Major Karmanos/Wayne State research dedicated to Black cancer survivors</div>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="card stat-card">
+          <div class="stat-num">~30% Higher</div>
+          <div class="stat-label">Michigan Black Mortality Gap</div>
+          <p class="stat-desc">
+            In Michigan, Black women experience a roughly <strong>30% higher</strong> breast cancer death rate than White women (MDHHS reports <strong>27 vs. 18 deaths</strong> per 100,000 women).
+          </p>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-num">133.3</div>
+          <div class="stat-label">Wayne County Incidence / 100k</div>
+          <p class="stat-desc">
+            MDHHS (2019–2023) records <strong>133.3 new invasive female breast cancer cases per 100,000</strong> in Wayne County—above Michigan's 124.0 baseline rate.
+          </p>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-num">9% vs. 4%</div>
+          <div class="stat-label">Large Tumors (&gt; 5 cm) in Detroit</div>
+          <p class="stat-desc">
+            A Henry Ford Health (Detroit) study found <strong>9% of Black women</strong> presented with tumors &gt; 5 cm vs. <strong>4% of White women</strong> (and 56% vs. 66% caught early at ≤ 2 cm).
+          </p>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-num">2.35x Risk</div>
+          <div class="stat-label">Metro Detroit Gap Under Age 50</div>
+          <p class="stat-desc">
+            A Metro Detroit SEER study (10,502 women) found Black women under age 50 had a <strong>2.35x higher relative risk of death</strong> than White women under 50 (and 45% vs. 37% diagnosed at regional/distant stages).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 22px;">
+        <div class="card">
+          <h3>Detroit, Wayne County &amp; Michigan Rates (Per 100,000)</h3>
+          <p style="font-size: 0.85rem; color: var(--muted);">
+            Sources: MDHHS Cancer Statistics, CDC, and City of Detroit Strategic Issue Data Brief (2025)
+          </p>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <label><span>Breast Cancer Deaths — Black Women (MI)</span> <strong>27.0 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Breast Cancer Deaths — Wayne County (All)</span> <strong>22.0 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill" style="width: 81%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Breast Cancer Deaths — Michigan Overall</span> <strong>19.5 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 72%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Breast Cancer Deaths — White Women (MI)</span> <strong>18.0 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 67%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <label><span>Breast Cancer Deaths — Oakland County</span> <strong>17.8 per 100,000</strong></label>
+              <div class="bar-track"><div class="bar-fill alt" style="width: 66%;"></div></div>
+            </div>
+          </div>
+          <p style="font-size: 0.83rem; color: var(--muted); margin-top: 14px;">
+            <strong>All-Cancer Death Rate (2019–2023):</strong> Wayne County (<strong>164.2</strong>) and the City of Detroit (<strong>163.0</strong>) remain above Michigan overall (<strong>157.0</strong> per 100,000).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Key Barriers Identified in Detroit Studies</h3>
+          <ul style="padding-left: 18px; display: grid; gap: 10px; font-size: 0.92rem; color: var(--text);">
+            <li><strong>Socioeconomic &amp; Neighborhood Strain:</strong> In Wayne County, ~23.1% of residents live below 100% FPL and 43.0% below 200% FPL—factors linked to missed follow-ups, transportation hurdles, and food/housing stress during treatment.</li>
+            <li><strong>Screening &amp; Referral Gaps:</strong> Wayne State University reviews note lower mammogram adherence in Detroit neighborhoods, plus implicit bias that can result in shorter visits and fewer referrals for genetic testing.</li>
+            <li><strong>High-Deductible "Underinsured" Trap:</strong> Even women with insurance or Medicaid often delay diagnostic ultrasounds or biopsies due to out-of-pocket copays—which Tri-County BCCCP can help cover.</li>
+            <li><strong>More Aggressive Subtypes:</strong> Karmanos &amp; HFHS hospital cohorts confirm higher Triple-Negative Breast Cancer (TNBC) and advanced-stage presentation among Black Detroiters.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="color: var(--plum-dark); margin-bottom: 14px; font-size: 1.35rem;">Detroit &amp; Metro Detroit Breast Health Resources</h3>
+      <div class="grid-2">
+        <div class="card resource-card">
+          <div>
+            <span class="resource-tag">Free Screenings • Wayne, Oakland &amp; Macomb</span>
+            <h3>Tri-County Breast &amp; Cervical Cancer Control Program (BCCCP) / MI BC3NP</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              Administered locally with Karmanos Cancer Institute, BCCCP provides <strong>FREE</strong> mammograms, clinical breast exams, ultrasounds, MRIs, and biopsies for uninsured or high-deductible underinsured women ages 40–64 (≤ 250% FPL). If cancer is found, participants qualify for special Medicaid treatment coverage.
+            </p>
+          </div>
+          <div class="resource-meta">
+            <div><strong>Tri-County BCCCP:</strong> 888-242-2702 • <a href="https://bcccp.org" target="_blank" rel="noopener noreferrer">bcccp.org ↗</a></div>
+            <div><strong>Michigan BC3NP Line:</strong> 844-446-8727</div>
+          </div>
+        </div>
+
+        <div class="card resource-card">
+          <div>
+            <span class="resource-tag">Black-Led Detroit Sisterhood</span>
+            <h3>Sisters Network® Greater Metropolitan Detroit Chapter</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              Established in Detroit in 2001, this survivor-led chapter hosts virtual support meetings on the <strong>1st Tuesday of each month (5:30–7:00 PM)</strong>, leads the <em>Power In Knowledge (PINK)</em> youth program (ages 12–18), runs the <em>Gift for Life Block Walk</em>, and connects Detroiters to BCAP financial aid.
+            </p>
+          </div>
+          <div class="resource-meta">
+            <div><strong>Phone:</strong> 313-438-3639 • <strong>Email:</strong> detroit@sistersnetworkinc.org</div>
+            <div><strong>Address:</strong> P.O. Box 35094, Detroit, MI 48235</div>
+          </div>
+        </div>
+
+        <div class="card resource-card">
+          <div>
+            <span class="resource-tag">Midtown Detroit Care &amp; City Clinics</span>
+            <h3>Karmanos Cancer Institute &amp; Detroit Health Department</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              NCI-designated Comprehensive Cancer Center (Walt Comprehensive Breast Center) partnering with the Detroit Health Department to expand accessible breast cancer screenings for Detroiters, plus specialized TNBC clinical trials and survivor research.
+            </p>
+          </div>
+          <div class="resource-meta">
+            <div><strong>Karmanos (4100 John R, Detroit):</strong> 800-527-6266</div>
+            <div><strong>Detroit Health Dept (100 Mack Ave):</strong> 313-876-4000</div>
+          </div>
+        </div>
+
+        <div class="card resource-card">
+          <div>
+            <span class="resource-tag">Southeast Michigan Financial Relief</span>
+            <h3>Shades of Pink Foundation &amp; Detroit Community Clinics</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              <strong>Shades of Pink</strong> provides temporary financial help (housing, utilities, food, childcare, transit) for patients in active treatment in Wayne, Oakland, Macomb, and nearby counties. Uninsured Detroiters can also visit sliding-scale clinics or Henry Ford's Downriver <em>Yes, Ma'am</em> events.
+            </p>
+          </div>
+          <div class="resource-meta">
+            <div><strong>Shades of Pink:</strong> <a href="https://www.shadesofpinkfoundation.org" target="_blank" rel="noopener noreferrer">shadesofpinkfoundation.org ↗</a></div>
+            <div><strong>Detroit Clinics:</strong> Woodward Corridor (313-832-6300) • Henry Ford Detroit (313-916-1700) • Yes, Ma'am (734-246-9601)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCIAL ASSISTANCE SECTION -->
+    <section id="resources" class="section">
+      <div class="section-header">
+        <h2>Financial Assistance &amp; Support Resources</h2>
+        <p>
+          Cost should never stand between you and a mammogram or cancer treatment. Filter national and Detroit-area programs, free screening clinics, bill-pay grants, and Black-led advocacy organizations below.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="resource-search" placeholder="Search by need or city (e.g., Detroit, mammogram, rent, copay, Black-led)..." />
+        <div class="chip-row" id="category-chips">
+          <button class="chip active" data-cat="all">All Resources</button>
+          <button class="chip" data-cat="detroit">Detroit / MI</button>
+          <button class="chip" data-cat="screening">Free Screenings</button>
+          <button class="chip" data-cat="bills">Rent, Utilities &amp; Living</button>
+          <button class="chip" data-cat="treatment">Medical &amp; Co-Pays</button>
+          <button class="chip" data-cat="black-led">Black-Led &amp; Sisterhood</button>
+        </div>
+      </div>
+
+      <div id="resource-grid" class="grid-2" style="margin-bottom: 22px;"></div>
+
+      <div class="card">
+        <h3>📋 Documents to Gather Before Applying for Financial Grants</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
+          Most financial aid funds review applications quickly when your paperwork is complete:
+        </p>
+        <div class="grid-2" style="font-size: 0.9rem;">
+          <ul style="padding-left: 18px; display: grid; gap: 6px;">
+            <li>A brief <strong>diagnosis &amp; active treatment verification letter</strong> signed by your oncologist or clinic.</li>
+            <li>Most recent <strong>tax return or pay stubs</strong> (many programs serve households up to 250%–400% of the Federal Poverty Level).</li>
+          </ul>
+          <ul style="padding-left: 18px; display: grid; gap: 6px;">
+            <li>Copies of <strong>past-due or current bills</strong> (mortgage/rent lease, electric/water bill, or medical EOB statements).</li>
+            <li>Photo ID and insurance card (or confirmation of uninsured status).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOT SECTION -->
+    <section id="chatbot" class="section">
+      <div class="section-header">
+        <h2>Ask Nia — Your SisterCare Guide</h2>
+        <p>
+          Have a question about symptoms, mammograms, Detroit screening programs, triple-negative breast cancer, or getting help paying for care? Ask Nia below or tap a quick topic.
+        </p>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Important:</strong> Nia provides educational information rooted in CDC, ACS, MDHHS, and Susan G. Komen guidance. Nia is not a doctor and cannot diagnose medical conditions. Always consult a licensed clinician for personal medical concerns.
+      </div>
+
+      <div class="chat-layout">
+        <div class="card">
+          <h3>Quick Questions to Ask</h3>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+            Tap any question to ask Nia immediately:
+          </p>
+          <button class="prompt-btn" onclick="sendQuickPrompt('What are breast cancer stats and free clinics in Detroit?')">Detroit stats &amp; free Detroit clinics?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('When should Black women start getting mammograms?')">When should Black women start mammograms?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('What are signs of inflammatory breast cancer on dark skin?')">Signs of breast cancer on dark skin?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('What is triple-negative breast cancer (TNBC)?')">What is triple-negative breast cancer?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('How can I get a free mammogram without insurance?')">How do I get a free mammogram?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('What does it mean to have dense breasts?')">What does having dense breasts mean?</button>
+          <button class="prompt-btn" onclick="sendQuickPrompt('What questions should I ask my doctor?')">Questions to ask my doctor</button>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-header">
+            <div>
+              <h3>💬 Nia — SisterCare Health Assistant</h3>
+              <small>Culturally centered awareness &amp; resource guide</small>
+            </div>
+            <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.78rem;" onclick="resetChat()">Clear Chat</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+          <form id="chat-form" class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask about breast cancer, Detroit clinics, symptoms, or financial aid..." autocomplete="off" required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-target="home"><span class="icon">🏠</span>Home</button>
+    <button class="mobile-nav-btn" data-target="self-check"><span class="icon">🪞</span>Check</button>
+    <button class="mobile-nav-btn" data-target="stats"><span class="icon">📊</span>Stats</button>
+    <button class="mobile-nav-btn" data-target="detroit"><span class="icon">🏙️</span>Detroit</button>
+    <button class="mobile-nav-btn" data-target="resources"><span class="icon">💵</span>Aid</button>
+    <button class="mobile-nav-btn" data-target="chatbot"><span class="icon">💬</span>Nia</button>
+  </nav>
+
+  <footer>
+    <strong>SisterCare</strong> • Educational Resource for African American Women in Detroit &amp; Across the U.S. • Sources: American Cancer Society, CDC, MDHHS, Detroit Health Department, Karmanos Cancer Institute, Susan G. Komen, and ACR. National Cancer Information: <strong>1-800-227-2345</strong> (ACS) • Michigan BC3NP: <strong>1-844-446-8727</strong>.
+  </footer>
+
+  <script>
+    // =========================================
+    // 0. UTILITY HELPERS
+    // =========================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getLocalDateISO() {
+      const now = new Date();
+      const offsetMs = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+    }
+
+    // =========================================
+    // 1. NAVIGATION
+    // =========================================
+    function navigate(targetId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(targetId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.target));
+    });
+
+    // =========================================
+    // 2. SELF-CHECK INTERACTIVE WALKTHROUGH
+    // =========================================
+    const selfCheckSteps = [
+      {
+        title: "Step 1: Look in the Mirror (Visual Check)",
+        points: [
+          "Stand topless in front of a well-lit mirror with your shoulders straight and arms at your sides.",
+          "Look for any change in breast size, shape, or symmetry (remember: slight natural asymmetry is normal).",
+          "Inspect the skin for dimpling, puckering ('orange-peel' texture), swelling, or darkening/purplish patches.",
+          "Raise both arms overhead and look again—including underneath your breasts.",
+          "Place your hands firmly on your hips and press inward to flex your chest muscles, checking for subtle skin pulling."
+        ]
+      },
+      {
+        title: "Step 2: Lie Down & Feel (Tactile Check)",
+        points: [
+          "Lie flat on your back with a pillow under your right shoulder and your right arm behind your head (this spreads breast tissue evenly).",
+          "Use the flat pads of your three middle fingers on your left hand—not the fingertips.",
+          "Move in dime-sized circular motions using three levels of pressure at each spot: light (surface), medium (mid-tissue), and firm (deep tissue near the ribs).",
+          "Follow a systematic up-and-down grid from your collarbone down to your bra line, and from your breastbone all the way into your armpit.",
+          "Switch sides and repeat on your left breast."
+        ]
+      },
+      {
+        title: "Step 3: Check in the Shower & Check Nipples",
+        points: [
+          "Soapy, wet skin helps your fingers glide smoothly so small changes are easier to notice.",
+          "Raise one arm behind your head and examine the breast and armpit lymph node area using the same three-pressure circular motions.",
+          "Look at both nipples for redness, scaling, or inward pulling (inversion) that wasn't there before.",
+          "Avoid aggressively squeezing the nipple, but notice if any discharge stains your bra or appears spontaneously."
+        ]
+      },
+      {
+        title: "Step 4: Know Your Screening Timeline",
+        points: [
+          "By Age 25: Ask your doctor for a formal Breast Cancer Risk Assessment (recommended for all Black women by the American College of Radiology).",
+          "Age 25–39: If high risk (e.g., BRCA mutation, strong family history, chest radiation), you may qualify for annual MRI + mammogram starting at age 30.",
+          "Age 40+: Begin annual or regular screening mammograms (USPSTF & ACR recommend starting at 40 for average-risk women).",
+          "Ask about 3D mammography (tomosynthesis) and ask if you have dense breasts—which may warrant supplemental ultrasound or MRI."
+        ]
+      }
+    ];
+
+    function showStep(index, tabEl) {
+      document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+      const step = selfCheckSteps[index];
+      document.getElementById('step-content').innerHTML = `
+        <h4>${step.title}</h4>
+        <ul>${step.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      `;
+    }
+    showStep(0, document.querySelector('.step-tab'));
+
+    // =========================================
+    // 3. LOCAL SELF-CHECK LOG
+    // =========================================
+    const LOG_KEY = 'sistercare_self_checks_v1';
+    const dateInput = document.getElementById('check-date');
+    dateInput.value = getLocalDateISO();
+
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+    }
+
+    function renderLogs() {
+      const list = document.getElementById('log-list');
+      const logs = getLogs();
+      if (!logs.length) {
+        list.innerHTML = `<p style="font-size:0.84rem; color: var(--muted);">No check-ins saved yet. Log today's check to build your habit.</p>`;
+        return;
+      }
+      list.innerHTML = logs.map((item, idx) => `
+        <div class="log-entry">
+          <div>
+            <strong>${escapeHtml(item.date)}</strong> — ${escapeHtml(item.finding)}
+            ${item.notes ? `<div style="color: var(--muted); font-size:0.8rem;">${escapeHtml(item.notes)}</div>` : ''}
+          </div>
+          <button type="button" onclick="deleteLog(${idx})" aria-label="Delete entry">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteLog = function(idx) {
+      const logs = getLogs();
+      logs.splice(idx, 1);
+      saveLogs(logs);
+      renderLogs();
+    };
+
+    document.getElementById('log-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const logs = getLogs();
+      logs.unshift({
+        date: document.getElementById('check-date').value,
+        finding: document.getElementById('check-finding').value,
+        notes: document.getElementById('check-notes').value.trim()
+      });
+      saveLogs(logs);
+      document.getElementById('check-notes').value = '';
+      renderLogs();
+    });
+    renderLogs();
+
+    // =========================================
+    // 4. FINANCIAL & SUPPORT RESOURCES DIRECTORY
+    // =========================================
+    const resources = [
+      {
+        name: "Tri-County BCCCP & Michigan BC3NP (Detroit / Wayne County)",
+        categories: ["detroit", "screening", "treatment"],
+        tag: "Detroit / MI • Free Mammograms & Workups",
+        desc: "Serving Wayne, Oakland, and Macomb counties in partnership with Karmanos Cancer Institute. Provides FREE mammograms, breast ultrasounds, MRIs, and biopsies for uninsured or high-deductible underinsured residents, plus Medicaid treatment eligibility if diagnosed.",
+        phone: "888-242-2702 (Tri-County) / 844-446-8727 (MI BC3NP)",
+        url: "https://bcccp.org",
+        eligibility: "Michigan residents ages 40–64 (or younger with symptoms), uninsured or high-deductible underinsured, household income ≤ 250% FPL."
+      },
+      {
+        name: "Sisters Network® Greater Metropolitan Detroit Chapter",
+        categories: ["detroit", "black-led", "bills", "screening"],
+        tag: "Detroit • Black-Led Sisterhood & Support",
+        desc: "Detroit's local affiliate of the nation's largest African American breast cancer survivorship organization. Hosts monthly survivor meetings (1st Tuesdays), youth education (PINK), community block walks, and connects Detroiters to BCAP financial aid & 3D mammograms.",
+        phone: "313-438-3639 (National BCAP: 866-781-1808)",
+        url: "https://www.sistersnetworkinc.org",
+        eligibility: "African American breast cancer survivors, newly diagnosed women, and Detroit-area families seeking support or screening help."
+      },
+      {
+        name: "Shades of Pink Foundation (Southeast Michigan)",
+        categories: ["detroit", "bills"],
+        tag: "Metro Detroit • Living Expense Grants",
+        desc: "Michigan charity offering temporary non-medical financial assistance for rent/mortgage, utilities, insurance payments, food, childcare, and transportation during active breast cancer treatment.",
+        phone: "Apply online via Care Team / Social Worker",
+        url: "https://www.shadesofpinkfoundation.org",
+        eligibility: "Patients undergoing active breast cancer treatment who reside or receive care in Wayne, Oakland, Macomb, or surrounding SE Michigan counties."
+      },
+      {
+        name: "Sisters Network® Inc. — Karen E. Jackson BCAP (National)",
+        categories: ["black-led", "screening", "bills"],
+        tag: "Black-Led • National Screenings & Bills",
+        desc: "Provides financial support for housing/utilities for active breast cancer treatment and pays for 3D mammograms for uninsured women across the U.S.",
+        phone: "866-781-1808",
+        url: "https://www.sistersnetworkinc.org",
+        eligibility: "Uninsured women (mammograms) or survivors in active chemo/radiation/surgery (financial aid when application cycles open)."
+      },
+      {
+        name: "CDC National Breast & Cervical Cancer Early Detection Program (NBCCEDP)",
+        categories: ["screening", "treatment"],
+        tag: "Federal Program • Free Mammograms",
+        desc: "Provides free or low-cost mammograms, clinical breast exams, and diagnostic follow-ups in all 50 states, D.C., and territories. If diagnosed, women may qualify for Medicaid treatment coverage.",
+        phone: "1-800-232-4636",
+        url: "https://www.cdc.gov/breast-cervical-cancer-screening",
+        eligibility: "Low income (typically up to 250% FPL), uninsured or underinsured, generally ages 40–64 (or younger with symptoms)."
+      },
+      {
+        name: "The Pink Fund (Founded in Metro Detroit, Serving Nationwide)",
+        categories: ["detroit", "bills"],
+        tag: "Living Expenses • Up to 90 Days",
+        desc: "Founded in Southeast Michigan and serving nationwide: provides short-term (up to 90 days) non-medical financial support paid directly to creditors for rent/mortgage, utilities, car payments/insurance, and health insurance premiums.",
+        phone: "877-234-7465 (PINK)",
+        url: "https://pinkfund.org",
+        eligibility: "Patients in active treatment within 2 years of diagnosis who lost working income; household income ≤ 300% FPL."
+      },
+      {
+        name: "TOUCH, The Black Breast Cancer Alliance®",
+        categories: ["black-led", "treatment"],
+        tag: "Black-Led • Navigation & Trials",
+        desc: "Dedicated to eradicating Black breast cancer through community education ('Blesstie' resources), nurse/peer navigation, clinical trial empowerment (When We Tri(al)), and curated financial directories.",
+        phone: "443-758-1924",
+        url: "https://touchbbca.org",
+        eligibility: "Open to all Black women seeking culturally tailored support, newly diagnosed kits, and clinical trial info."
+      },
+      {
+        name: "Susan G. Komen® Treatment Assistance & Helpline",
+        categories: ["treatment", "bills", "screening"],
+        tag: "Treatment Co-Pays & Travel",
+        desc: "Offers patient navigation, free breast care helpline guidance, and financial grants to help cover oral/IV treatment co-pays, lymphedema supplies, childcare, and transportation.",
+        phone: "1-877-465-6636 (1-877-GO-KOMEN)",
+        url: "https://www.komen.org",
+        eligibility: "Individuals undergoing active breast cancer treatment who meet income and U.S. residency criteria."
+      },
+      {
+        name: "CancerCare® Financial & Co-Pay Assistance",
+        categories: ["treatment", "bills"],
+        tag: "Oncology Social Workers & Grants",
+        desc: "Connects patients with oncology social workers for free counseling plus limited financial grants for transportation, home care, childcare, and treatment co-payments.",
+        phone: "1-800-813-4673 (HOPE)",
+        url: "https://www.cancercare.org",
+        eligibility: "Individuals in active cancer treatment meeting federal poverty guidelines (funding varies by diagnosis/state)."
+      },
+      {
+        name: "Tigerlily Foundation — Funds for Families",
+        categories: ["black-led", "bills", "treatment"],
+        tag: "Young Women (Ages 15–45)",
+        desc: "Founded to educate and empower young women (with strong equity focus on women of color), offering peer mentors, hope bags, clinical trial navigation, and direct financial assistance.",
+        phone: "888-580-6253",
+        url: "https://www.tigerlilyfoundation.org",
+        eligibility: "Young breast cancer patients/survivors (ages 15–45) demonstrating financial need."
+      }
+    ];
+
+    let activeCategory = 'all';
+
+    function renderResources() {
+      const query = document.getElementById('resource-search').value.toLowerCase().trim();
+      const grid = document.getElementById('resource-grid');
+
+      const filtered = resources.filter(r => {
+        const catMatch = activeCategory === 'all' || r.categories.includes(activeCategory);
+        const textMatch = !query || (
+          r.name.toLowerCase().includes(query) ||
+          r.desc.toLowerCase().includes(query) ||
+          r.tag.toLowerCase().includes(query) ||
+          r.eligibility.toLowerCase().includes(query)
+        );
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p>No resources matched your search. Try clearing the search box or choosing "All Resources."</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => `
+        <div class="card resource-card">
+          <div>
+            <span class="resource-tag">${r.tag}</span>
+            <h3>${r.name}</h3>
+            <p style="font-size: 0.91rem; color: var(--text); margin-bottom: 10px;">${r.desc}</p>
+          </div>
+          <div>
+            <div class="resource-meta">
+              <div><strong>Who qualifies:</strong> ${r.eligibility}</div>
+              <div><strong>Phone:</strong> ${r.phone}</div>
+              <div><strong>Website:</strong> <a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.url.replace('https://', '')} ↗</a></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#category-chips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#category-chips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderResources();
+      });
+    });
+
+    document.getElementById('resource-search').addEventListener('input', renderResources);
+    renderResources();
+
+    // =========================================
+    // 5. CHATBOT ("ASK NIA")
+    // =========================================
+    const knowledgeBase = [
+      {
+        keywords: ["detroit", "wayne", "michigan", "karmanos", "henry ford", "tri-county", "bcccp", "bc3np", "local"],
+        reply: "Here is what Black women in <strong>Detroit &amp; Wayne County</strong> should know:\n• <strong>The Numbers:</strong> In Michigan, Black women experience roughly a <strong>30% higher</strong> breast cancer mortality rate than White women (27 vs. 18 per 100,000). Wayne County's breast cancer incidence is 133.3 per 100,000, and Detroit hospital studies show Black women are more likely to be diagnosed with larger tumors (&gt; 5 cm: 9% vs. 4%) or under age 50 (2.35x higher mortality risk).\n• <strong>Free Detroit Mammograms:</strong> Call the <strong>Tri-County BCCCP</strong> at <strong>888-242-2702</strong> (or Michigan BC3NP at <strong>844-446-8727</strong>) for free screenings and diagnostic follow-ups if you are uninsured or have a high deductible.\n• <strong>Local Sisterhood &amp; Aid:</strong> Connect with <strong>Sisters Network Greater Metro Detroit</strong> (313-438-3639), <strong>Karmanos Cancer Institute</strong> (800-527-6266), <strong>Detroit Health Dept</strong> (313-876-4000), or <strong>Shades of Pink Foundation</strong>.",
+        actionLabel: "Open Detroit Focus Section",
+        actionTarget: "detroit"
+      },
+      {
+        keywords: ["mammogram", "start", "age", "when", "screening", "25", "40", "young"],
+        reply: "For Black women, timing matters deeply:\n• <strong>By Age 25:</strong> The American College of Radiology recommends every Black woman receive a formal breast cancer risk assessment (looking at family history, genetics, and personal risk) so high-risk women can start MRI/mammogram screening as early as age 30.\n• <strong>Age 40+:</strong> Begin routine screening mammograms (yearly or every 1–2 years per your provider). If you notice a lump or symptom at <em>any</em> age, don't wait—ask for a diagnostic mammogram or ultrasound right away.",
+        actionLabel: "View Self-Check & Timeline",
+        actionTarget: "self-check"
+      },
+      {
+        keywords: ["dark skin", "melanin", "ibc", "inflammatory", "symptom", "sign", "redness", "orange", "skin", "rash", "dimple"],
+        reply: "Great question—breast cancer symptoms can look different on melanin-rich skin:\n• Instead of bright pink/redness, skin changes may look <strong>purplish, dark brown, bruised, or subtly shadowed</strong>.\n• Watch closely for <strong>peau d'orange</strong> (skin pitting or dimpling like an orange peel), sudden swelling, warmth, one breast feeling heavier, nipple inversion, or bloody/one-sided discharge.\n• These can be signs of <strong>Inflammatory Breast Cancer (IBC)</strong>, which is more common in Black women and needs urgent medical evaluation—not just antibiotics.",
+        actionLabel: "See All 8 Warning Signs",
+        actionTarget: "self-check"
+      },
+      {
+        keywords: ["triple", "tnbc", "negative", "hormone", "her2", "aggressive", "receptor"],
+        reply: "<strong>Triple-Negative Breast Cancer (TNBC)</strong> means the cancer cells test negative for three common receptors: estrogen (ER), progesterone (PR), and HER2 protein.\n• Black women are roughly <strong>twice as likely</strong> as White women to be diagnosed with TNBC.\n• Because it lacks those receptors, hormone pills (like tamoxifen) don't treat it—instead, doctors use chemotherapy, immunotherapy, surgery, and newer targeted treatments (like PARP inhibitors if BRCA-positive).\n• Catching it early makes a huge difference, and asking about <strong>clinical trials</strong> can unlock cutting-edge therapies.",
+        actionLabel: "Explore Black Women & Stats",
+        actionTarget: "stats"
+      },
+      {
+        keywords: ["free", "pay", "cost", "money", "insurance", "uninsured", "financial", "help", "grant", "bill", "rent", "afford"],
+        reply: "You have real options if cost or lack of insurance is standing in your way:\n• <strong>Free Mammograms:</strong> In Detroit/Wayne County, call <strong>Tri-County BCCCP (888-242-2702)</strong> or <strong>MI BC3NP (844-446-8727)</strong>. Nationwide, call the CDC's NBCCEDP at <strong>1-800-232-4636</strong> or <strong>Sisters Network BCAP</strong> (866-781-1808).\n• <strong>Living Bills & Co-Pays:</strong> Organizations like <strong>Shades of Pink</strong> (SE Michigan), <strong>The Pink Fund</strong>, <strong>CancerCare</strong>, and <strong>Susan G. Komen</strong> help cover rent, utilities, childcare, and medications during active treatment.",
+        actionLabel: "Open Financial Assistance Directory",
+        actionTarget: "resources"
+      },
+      {
+        keywords: ["dense", "density", "ultrasound", "mri", "3d"],
+        reply: "Having <strong>dense breasts</strong> means you have more glandular and fibrous tissue than fatty tissue—which is completely normal and very common!\n• However, dense tissue looks white on a mammogram, and tumors also look white, making small cancers harder to spot.\n• Ask your radiology clinic for a <strong>3D mammogram (tomosynthesis)</strong> and ask your doctor whether supplemental screening like a <strong>breast ultrasound or MRI</strong> is right for you.",
+        actionLabel: null
+      },
+      {
+        keywords: ["doctor", "ask", "appointment", "prepare", "advocate", "bias", "dismiss", "second opinion"],
+        reply: "Advocating for yourself in the exam room is powerful. Bring a notebook or trusted friend and ask:\n1. <em>'Based on my age, race, and family history, should I have a formal risk assessment or genetic testing?'</em>\n2. <em>'Do I have dense breasts, and do I need a 3D mammogram or ultrasound?'</em>\n3. <em>'If an area looks suspicious, how quickly can we schedule a diagnostic scan or biopsy?'</em>\n4. <em>'If you advise watching and waiting, please note my symptom concern in my chart and tell me what warning signs mean I should come back sooner.'</em>\nRemember: you ALWAYS have the right to a second opinion."
+      },
+      {
+        keywords: ["lump", "cyst", "benign", "pain", "cancerous", "scared", "biopsy", "fibroadenoma"],
+        reply: "Finding a lump is scary, so take a deep breath: <strong>most breast lumps are benign (non-cancerous)</strong>, such as fluid-filled cysts or harmless fibroadenomas—especially in younger women.\n• Still, you can never tell by touch alone. Any new lump that doesn't disappear after your next menstrual cycle should be checked by a doctor with imaging (ultrasound or mammogram).\n• Getting it checked gives you either peace of mind or the earliest possible head start."
+      },
+      {
+        keywords: ["statistic", "mortality", "die", "death", "disparity", "why", "higher", "rate", "survival"],
+        reply: "Black women in the U.S. have about <strong>5% lower breast cancer incidence</strong> than White women, yet a <strong>38% higher death rate</strong> (American Cancer Society, 2024–2025). In Michigan, the racial mortality gap is roughly <strong>30% higher</strong> (27 vs. 18 deaths per 100,000).\n• This gap is driven by higher rates of Triple-Negative and Inflammatory breast cancer, delays in follow-up after abnormal mammograms, younger age at diagnosis, and healthcare inequities.",
+        actionLabel: "View Full Statistics",
+        actionTarget: "stats"
+      },
+      {
+        keywords: ["genetic", "brca", "family", "mother", "sister", "aunt", "hereditary", "inherited"],
+        reply: "About 5%–10% of breast cancers are linked to inherited gene mutations like <strong>BRCA1, BRCA2, or PALB2</strong>.\n• Ask your family about breast, ovarian, prostate, or pancreatic cancers on <em>both</em> your mother's and father's sides.\n• If relatives were diagnosed young (under 50) or had TNBC, ask your doctor for a referral to a <strong>genetic counselor</strong>—many insurance plans cover testing when criteria are met."
+      },
+      {
+        keywords: ["risk", "prevent", "lower", "diet", "exercise", "alcohol", "weight", "lifestyle"],
+        reply: "While we can't control genetics or aging, everyday habits can help lower breast cancer risk:\n• Stay physically active (aim for 150 minutes of moderate movement per week).\n• Limit or avoid alcohol.\n• Maintain a healthy weight, especially after menopause.\n• Discuss hormone therapy risks with your doctor and breastfeed if possible.\n• Most importantly, pair healthy habits with routine screening!"
+      },
+      {
+        keywords: ["clinical trial", "research", "voices", "study", "trial", "rocs"],
+        reply: "Historically, Black women have been underrepresented in cancer research, even though treatments need to be tested across diverse bodies.\n• You can ask your oncologist about clinical trials—or look into Detroit's <strong>Detroit ROCS</strong> survivor study (Karmanos/Wayne State), <strong>ACS VOICES of Black Women</strong>, and <strong>TOUCH's When We Tri(al)</strong> initiative."
+      },
+      {
+        keywords: ["men", "man", "male", "husband", "brother"],
+        reply: "Yes—men have breast tissue too! About 1 in 100 breast cancers in the U.S. occur in men, and Black men face higher mortality rates than White men. Men should tell a doctor about any painless chest lump, skin dimpling, or nipple discharge."
+      }
+    ];
+
+    const chatMessages = document.getElementById('chat-messages');
+
+    function appendMessage(content, sender, actionLabel = null, actionTarget = null) {
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      const safeOrFormatted = sender === 'user'
+        ? escapeHtml(content).replace(/\n/g, '<br>')
+        : content.replace(/\n/g, '<br>');
+      div.innerHTML = safeOrFormatted;
+
+      if (actionLabel && actionTarget) {
+        const btn = document.createElement('button');
+        btn.className = 'msg-action';
+        btn.textContent = `→ ${actionLabel}`;
+        btn.onclick = () => navigate(actionTarget);
+        div.appendChild(document.createElement('br'));
+        div.appendChild(btn);
+      }
+
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotResponse(userText) {
+      const clean = userText.toLowerCase();
+
+      if (clean.includes("bleeding") || clean.includes("emergency") || clean.includes("swollen and hot") || clean.includes("bloody discharge")) {
+        return {
+          reply: "Because you mentioned an urgent symptom (like bloody discharge or sudden swelling/heat), please contact a healthcare provider or clinic promptly for a clinical breast exam and diagnostic imaging. In Detroit/Metro Detroit, call <strong>Tri-County BCCCP (888-242-2702)</strong> or the CDC line at <strong>1-800-232-4636</strong> if cost is a barrier.",
+          actionLabel: "View Detroit Clinics & Financial Aid",
+          actionTarget: "detroit"
+        };
+      }
+
+      let bestMatch = null;
+      let highestScore = 0;
+
+      for (const item of knowledgeBase) {
+        let score = 0;
+        for (const kw of item.keywords) {
+          if (clean.includes(kw)) score += kw.length > 5 ? 2 : 1;
+        }
+        if (score > highestScore) {
+          highestScore = score;
+          bestMatch = item;
+        }
+      }
+
+      if (bestMatch && highestScore > 0) {
+        return bestMatch;
+      }
+
+      return {
+        reply: "Thank you for asking! I can help best with questions about:\n• <strong>Detroit &amp; Wayne County stats &amp; free clinics</strong>\n• <strong>When to start mammograms</strong> &amp; breast self-checks\n• <strong>Symptoms on dark skin</strong> &amp; inflammatory breast cancer\n• <strong>Triple-negative breast cancer (TNBC)</strong> &amp; dense breasts\n• <strong>Free mammograms &amp; financial grants</strong>\n\nTry tapping one of the quick questions on the left, or rephrase your question with one of those topics!",
+        actionLabel: null
+      };
+    }
+
+    function handleUserQuestion(text) {
+      if (!text.trim()) return;
+      appendMessage(text, 'user');
+      setTimeout(() => {
+        const res = getBotResponse(text);
+        appendMessage(res.reply, 'bot', res.actionLabel, res.actionTarget);
+      }, 260);
+    }
+
+    window.sendQuickPrompt = function(prompt) {
+      handleUserQuestion(prompt);
+    };
+
+    function resetChat() {
+      chatMessages.innerHTML = '';
+      appendMessage(
+        "Hey sis 👋 I'm <strong>Nia</strong>, your SisterCare breast health guide. Ask me anything about self-checks, symptoms on melanin-rich skin, Detroit stats &amp; free local clinics, mammograms, TNBC, or finding financial support.",
+        'bot'
+      );
+    }
+
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      handleUserQuestion(input.value);
+      input.value = '';
+    });
+
+    resetChat();
+  </script>
+</body>
+</html>
